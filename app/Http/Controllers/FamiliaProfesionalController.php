@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\FamiliaProfesionalRequest;
 use Illuminate\View\View;
 
 class FamiliaProfesionalController extends Controller
@@ -28,6 +28,14 @@ class FamiliaProfesionalController extends Controller
         return view('familias-profesionales.create');
     }
 
+    public function store(FamiliaProfesionalRequest $request)
+    {
+        $datos = $request->validated();
+        // Hasta el Bloque 6 no hay base de datos: se valida y se redirige, sin guardar nada.
+        return redirect()->route('familias-profesionales.index')
+            ->with('mensaje', "Familia profesional «{$datos['nombre']}» creada.");
+    }
+
     public function edit(int $id): View
     {
         abort_unless(isset($this->familiasProfesionales[$id]), 404);
@@ -36,6 +44,15 @@ class FamiliaProfesionalController extends Controller
             'familiaProfesional' => $this->familiasProfesionales[$id],
             'id' => $id,
         ]);
+    }
+
+    public function update(FamiliaProfesionalRequest $request, int $id)
+    {
+        abort_unless(isset($this->familiasProfesionales[$id]), 404);
+        $datos = $request->validated();
+        // Hasta el Bloque 6 no hay base de datos: se valida y se redirige, sin guardar nada.
+        return redirect()->route('familias-profesionales.show', ['id' => $id])
+            ->with('mensaje', "Familia profesional «{$datos['nombre']}» actualizada.");
     }
 
     private $familiasProfesionales = array(

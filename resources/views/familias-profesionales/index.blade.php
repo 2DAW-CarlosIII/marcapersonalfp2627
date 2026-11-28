@@ -1,4 +1,10 @@
 <x-layout titulo="Familias profesionales">
+    <div class="mb-6">
+        <x-dopetrope.boton :href="route('familias-profesionales.create')">
+            Nueva familia profesional
+        </x-dopetrope.boton>
+    </div>
+
     <ul class="grid gap-4 sm:grid-cols-2">
     @forelse ($familiasProfesionales as $id => $familiaProfesional)
     <x-tarjeta-familia-profesional-listado :familiaProfesional="$familiaProfesional" :id="$id" />
