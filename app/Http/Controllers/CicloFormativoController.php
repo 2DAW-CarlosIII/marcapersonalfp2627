@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\CicloFormativoRequest;
 use Illuminate\View\View;
 
 class CicloFormativoController extends Controller
@@ -28,6 +28,14 @@ class CicloFormativoController extends Controller
         return view('ciclos-formativos.create');
     }
 
+    public function store(CicloFormativoRequest $request)
+    {
+        $datos = $request->validated();
+        // Hasta el Bloque 6 no hay base de datos: se valida y se redirige, sin guardar nada.
+        return redirect()->route('ciclos-formativos.index')
+            ->with('mensaje', "Ciclo formativo «{$datos['nombre']}» creado.");
+    }
+
     public function edit(int $id): View
     {
         abort_unless(isset($this->ciclosFormativos[$id]), 404);
@@ -36,6 +44,15 @@ class CicloFormativoController extends Controller
             'cicloFormativo' => $this->ciclosFormativos[$id],
             'id' => $id,
         ]);
+    }
+
+    public function update(CicloFormativoRequest $request, int $id)
+    {
+        abort_unless(isset($this->ciclosFormativos[$id]), 404);
+        $datos = $request->validated();
+        // Hasta el Bloque 6 no hay base de datos: se valida y se redirige, sin guardar nada.
+        return redirect()->route('ciclos-formativos.show', ['id' => $id])
+            ->with('mensaje', "Ciclo formativo «{$datos['nombre']}» actualizado.");
     }
 
     private $ciclosFormativos = array(

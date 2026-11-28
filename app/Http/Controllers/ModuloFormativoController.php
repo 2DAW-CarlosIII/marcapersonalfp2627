@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\ModuloFormativoRequest;
 use Illuminate\View\View;
 
 class ModuloFormativoController extends Controller
@@ -28,6 +28,14 @@ class ModuloFormativoController extends Controller
         return view('modulos-formativos.create');
     }
 
+    public function store(ModuloFormativoRequest $request)
+    {
+        $datos = $request->validated();
+        // Hasta el Bloque 6 no hay base de datos: se valida y se redirige, sin guardar nada.
+        return redirect()->route('modulos-formativos.index')
+            ->with('mensaje', "Módulo formativo «{$datos['nombre']}» creado.");
+    }
+
     public function edit(int $id): View
     {
         abort_unless(isset($this->modulosFormativos[$id]), 404);
@@ -36,6 +44,15 @@ class ModuloFormativoController extends Controller
             'moduloFormativo' => $this->modulosFormativos[$id],
             'id' => $id,
         ]);
+    }
+
+    public function update(ModuloFormativoRequest $request, int $id)
+    {
+        abort_unless(isset($this->modulosFormativos[$id]), 404);
+        $datos = $request->validated();
+        // Hasta el Bloque 6 no hay base de datos: se valida y se redirige, sin guardar nada.
+        return redirect()->route('modulos-formativos.show', ['id' => $id])
+            ->with('mensaje', "Módulo formativo «{$datos['nombre']}» actualizado.");
     }
 
     private $modulosFormativos = array(
