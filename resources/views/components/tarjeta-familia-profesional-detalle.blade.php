@@ -10,9 +10,11 @@
             <p><strong>Descripción</strong> {{ $familiaProfesional['descripcion'] }}</p>
 
             <div class="flex gap-3 pt-2">
+            @auth
                 <x-dopetrope.boton :href="route('familias-profesionales.edit', $id)">
                     Editar Familia Profesional
                 </x-dopetrope.boton>
+            @endauth
                 <x-dopetrope.boton :href="route('familias-profesionales.index')" alt>
                     Volver al listado
                 </x-dopetrope.boton>
