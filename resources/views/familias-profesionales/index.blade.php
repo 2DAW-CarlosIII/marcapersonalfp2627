@@ -1,8 +1,10 @@
 <x-layout titulo="Familias profesionales">
     <div class="mb-6">
+    @auth
         <x-dopetrope.boton :href="route('familias-profesionales.create')">
             Nueva familia profesional
         </x-dopetrope.boton>
+    @endauth
     </div>
 
     <ul class="grid gap-4 sm:grid-cols-2">

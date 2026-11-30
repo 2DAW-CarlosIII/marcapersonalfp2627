@@ -7,11 +7,14 @@ Route::controller(ModuloFormativoController::class)->prefix('modulos-formativos'
 
     Route::get('show/{id}', 'show')->name('show')->whereNumber('id');
 
-    Route::get('create', 'create')->name('create');
+    Route::middleware('auth')->group(function () {
 
-    Route::get('edit/{id}', 'edit')->name('edit')->whereNumber('id');
+        Route::get('create', 'create')->name('create');
 
-    Route::post('/', 'store')->name('store');
+        Route::get('edit/{id}', 'edit')->name('edit')->whereNumber('id');
 
-    Route::put('edit/{id}', 'update')->whereNumber('id')->name('update');
+        Route::post('/', 'store')->name('store');
+
+        Route::put('edit/{id}', 'update')->whereNumber('id')->name('update');
+    });
 });
