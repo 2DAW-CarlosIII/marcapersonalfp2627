@@ -14,9 +14,11 @@
             <p><strong>Descripción</strong> {{ $moduloFormativo['descripcion'] }}</p>
 
             <div class="flex gap-3 pt-2">
+            @auth
                 <x-dopetrope.boton :href="route('modulos-formativos.edit', $id)">
                     Editar Módulo Formativo
                 </x-dopetrope.boton>
+            @endauth
                 <x-dopetrope.boton :href="route('modulos-formativos.index')" alt>
                     Volver al listado
                 </x-dopetrope.boton>
