@@ -28,5 +28,19 @@
             'text-blue-700' => request()->routeIs('perfil'),
             'text-gray-600 hover:text-gray-900' => ! request()->routeIs('perfil'),
         ])>Mi perfil</a>
+        <div class="ml-auto">
+        @auth
+            <span class="text-gray-600">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="text-gray-600 hover:text-gray-900">Salir</button>
+            </form>
+        @endauth
+
+        @guest
+            <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900">Entrar</a>
+            <a href="{{ route('register') }}" class="text-gray-600 hover:text-gray-900">Registrarse</a>
+        @endguest
+        </div>
     </div>
 </nav>
