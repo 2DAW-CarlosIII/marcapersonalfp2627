@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('familia_profesional_id')->constrained('familias_profesionales');
             $table->string('nombre', 100);
-            $table->string('codigo', 4)->unique();
+            $table->string('codigo', 10);
             $table->enum('grado', ['basico', 'medio', 'superior']);
             $table->text('descripcion')->nullable();
             $table->timestamps();

@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             ProyectoSeeder::class,
+            FamiliaProfesionalSeeder::class,
+            CicloFormativoSeeder::class,
+            ModuloFormativoSeeder::class,
         ]);
     }
 }

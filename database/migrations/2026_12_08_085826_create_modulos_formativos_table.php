@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('ciclo_formativo_id')->constrained('ciclos_formativos');
             $table->string('nombre', 100);
-            $table->string('codigo', 4);
+            $table->string('codigo', 6);
             $table->integer('horas_totales');
             $table->string('curso_escolar', 20)->nullable();
             $table->string('centro', 100)->nullable();
