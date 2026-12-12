@@ -1,12 +1,19 @@
 <x-layout titulo="Listado proyectos">
-    <p>Hay {{ $proyectos->count() }} proyectos.
-        <x-dopetrope.boton :href="route('proyectos.index')">
+    <div class="mb-6">
+    Hay {{ $proyectos->count() }} proyectos.
+        <x-dopetrope.boton :href="route('proyectos.index')" alt>
             Mostrar todos
         </x-dopetrope.boton>
-    </p>
+    
+    @auth
+        <x-dopetrope.boton :href="route('familias-profesionales.create')">
+            Nueva familia profesional
+        </x-dopetrope.boton>
+    @endauth
+    </div>
     <ul class="grid gap-4 sm:grid-cols-2">
-    @forelse ($proyectos as $id => $proyecto)
-    <x-tarjeta-proyecto :proyecto="$proyecto" :id="$id" />
+    @forelse ($proyectos as $proyecto)
+    <x-tarjeta-proyecto :proyecto="$proyecto" />
     @empty
         <li>Todavía no hay proyectos.</li>
     @endforelse
