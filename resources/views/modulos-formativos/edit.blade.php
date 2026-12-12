@@ -1,9 +1,9 @@
-<x-layout :id="$id">
-    <h1>Modificar módulo formativo {{ $id }}</h1>
+<x-layout :id="$moduloFormativo->id">
+    <h1>Modificar módulo formativo {{ $moduloFormativo->id }}</h1>
 
     <x-formulario-modulo-formativo
         :moduloFormativo="$moduloFormativo"
-        :target="route('modulos-formativos.update', $id)"
+        :target="route('modulos-formativos.update', $moduloFormativo->id)"
         buttonMessage="Modificar módulo formativo"
     />
 </x-layout>
