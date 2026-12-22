@@ -27,6 +27,7 @@ class ProyectoController extends Controller
 
         return view('proyectos.show', [
             'proyecto' => $proyecto,
+            'id' => $id,
         ]);
     }
 
