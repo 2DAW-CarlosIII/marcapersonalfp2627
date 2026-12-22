@@ -96,10 +96,11 @@ class RA6_3_RelacionesTest extends TestCase
     {
         DB::enableQueryLog();
         $respuesta = $this->get('/proyectos');
-        $consultas = collect(DB::getQueryLog())->filter(fn ($consulta) => str_contains($consulta['query'], 'users'))->count();
+        $consultas = collect(DB::getQueryLog())->filter(fn ($consulta) => str_contains($consulta['query'], 'from "users"')
+            && ! str_contains($consulta['query'], 'proyecto_user'))->count();
 
         $respuesta->assertOk()->assertSeeText('Elena Ruiz');
-        $this->assertSame(2, $consultas, "La tarjeta muestra el docente: cárgalo con with('docente'), en una sola consulta, no en una por proyecto.");
+        $this->assertSame(1, $consultas, "La tarjeta muestra el docente: cárgalo con with('docente'), en una sola consulta, no en una por proyecto.");
     }
 
     public function test_el_perfil_muestra_el_curriculo(): void

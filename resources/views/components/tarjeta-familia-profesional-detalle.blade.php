@@ -8,6 +8,14 @@
             </h2>
             <p><strong>Código</strong> {{ $familiaProfesional->codigo }}</p>
             <p><strong>Descripción</strong> {{ $familiaProfesional->descripcion }}</p>
+            <p><strong>Ciclos formativo:</strong></p>
+            <ul class="list-disc list-inside">
+                @forelse ($familiaProfesional->ciclos as $ciclo)
+                    <li>{{ $ciclo->codigo }} - {{ $ciclo->nombre }}</li>
+                @empty
+                    <li>Esta familia no tiene ciclos.</li>
+                @endforelse
+            </ul>
 
             <div class="flex gap-3 pt-2">
             @auth
