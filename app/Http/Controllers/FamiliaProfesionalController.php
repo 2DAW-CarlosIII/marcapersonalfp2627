@@ -18,6 +18,8 @@ class FamiliaProfesionalController extends Controller
             $consulta->where('nombre', 'like', '%' . $request->input('texto') . '%')->orWhere('descripcion', 'like', '%' . $request->input('texto') . '%');
         }
 
+        $consulta->withCount('ciclos');
+
         return view('familias-profesionales.index', ['familiasProfesionales' => $consulta->get()]);
     }
 

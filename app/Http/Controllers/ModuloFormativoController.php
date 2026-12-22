@@ -18,6 +18,8 @@ class ModuloFormativoController extends Controller
             $consulta->where('nombre', 'like', '%' . $request->input('texto') . '%')->orWhere('descripcion', 'like', '%' . $request->input('texto') . '%');
         }
 
+        $consulta->with('ciclo');
+
         return view('modulos-formativos.index', ['modulosFormativos' => $consulta->get()]);
     }
 

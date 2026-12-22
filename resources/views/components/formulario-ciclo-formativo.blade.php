@@ -9,7 +9,7 @@
         @endisset
         <div>
             <label for="codigo_familia" class="block font-semibold">Familia profesional</label>
-            <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $cicloFormativo['codigo_familia'] ?? null) }}"
+            <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $cicloFormativo->familia->codigo ?? null) }}"
                 @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_familia')])>
             @error('codigo_familia')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>

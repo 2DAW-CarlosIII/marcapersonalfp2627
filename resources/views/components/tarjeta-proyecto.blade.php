@@ -13,7 +13,18 @@
                     github.com/2DAW-CarlosIII/{{ $proyecto->dominio }}
                 </a>
             </p>
-            <p><strong>Docente:</strong> {{ $proyecto->docente_id }}</p>
+            <p><strong>Docente:</strong> {{ $proyecto->docente->name }}</p>
+
+
+            <h3 class="font-semibold">Participantes</h3>
+            <ul>
+                @forelse ($proyecto->participantes as $participante)
+                    <li>{{ $participante->name }}</li>
+                @empty
+                    <li>Todavía no tiene participantes.</li>
+                @endforelse
+            </ul>
+
             <ul class="list-inside list-disc">
                 @foreach ($proyecto->metadatos as $clave => $valor)
                     <li>{{ $clave }}: {{ $valor }}</li>

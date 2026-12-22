@@ -11,7 +11,7 @@
         @endisset
         <div>
             <label for="codigo_ciclo" class="block font-semibold">Ciclo formativo</label>
-            <input type="text" name="codigo_ciclo" id="codigo_ciclo" value="{{ old('codigo_ciclo', $moduloFormativo['codigo_ciclo'] ?? null) }}"
+            <input type="text" name="codigo_ciclo" id="codigo_ciclo" value="{{ old('codigo_ciclo', $moduloFormativo?->ciclo?->codigo ?? null) }}"
                 @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo')])>
             @error('codigo_ciclo')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>

@@ -7,11 +7,12 @@
                 <a href="{{ route('modulos-formativos.show', $moduloFormativo->id) }}"> {{ $moduloFormativo->nombre }}</a>
             </h2>
             <p><strong>Código</strong> {{ $moduloFormativo->codigo }}</p>
-            <p><strong>Código Ciclo Formativo</strong> {{ $moduloFormativo->ciclo_formativo_id }}</p>
+            <p><strong>Ciclo Formativo</strong> ({{ $moduloFormativo->ciclo->codigo }}) {{ $moduloFormativo->ciclo->nombre }}</p>
             <p><strong>Horas Totales</strong> {{ $moduloFormativo->horas_totales }}</p>
             <p><strong>Curso Escolar</strong> {{ $moduloFormativo->curso_escolar }}</p>
             <p><strong>Centro</strong> {{ $moduloFormativo->centro }}</p>
             <p><strong>Descripción</strong> {{ $moduloFormativo->descripcion }}</p>
+            <p><strong>Docente</strong> {{ $moduloFormativo->docente?->name ?? 'Sin docente asignado' }}</p>
 
             <div class="flex gap-3 pt-2">
             @auth

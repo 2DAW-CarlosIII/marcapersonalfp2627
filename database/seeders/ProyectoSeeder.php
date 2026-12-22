@@ -116,9 +116,14 @@ class ProyectoSeeder extends Seeder
      */
     public function run(): void
     {
-        Proyecto::truncate();
         foreach ($this->proyectos as $proyecto) {
             Proyecto::create($proyecto);
         }
+        $proyecto = Proyecto::find(1);
+        $usersId = \App\Models\User::whereIn('name', ['Ana López', 'Marcos Pérez'])->pluck('id')->toArray();
+            $proyecto->participantes()->attach($usersId);
+        $proyecto = Proyecto::find(3);
+        $userAna = \App\Models\User::where('name', 'Ana López')->first();
+            $proyecto->participantes()->attach($userAna->id);
     }
 }

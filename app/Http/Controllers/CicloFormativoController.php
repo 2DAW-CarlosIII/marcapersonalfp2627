@@ -18,6 +18,8 @@ class CicloFormativoController extends Controller
             $consulta->where('nombre', 'like', '%' . $request->input('texto') . '%')->orWhere('descripcion', 'like', '%' . $request->input('texto') . '%');
         }
 
+        $consulta->with('familia');
+
         return view('ciclos-formativos.index', ['ciclosFormativos' => $consulta->get()]);
     }
 
