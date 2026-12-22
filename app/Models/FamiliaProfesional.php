@@ -10,6 +10,6 @@ class FamiliaProfesional extends Model
 
     public function ciclos()
     {
-        return $this->hasMany(CicloFormativo::class, 'familia_id');
+        return $this->hasMany(CicloFormativo::class, 'familia_profesional_id');
     }
 }

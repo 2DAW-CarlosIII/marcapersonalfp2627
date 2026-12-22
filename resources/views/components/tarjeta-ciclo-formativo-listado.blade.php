@@ -11,6 +11,7 @@
                 'text-yellow-400' => $cicloFormativo->grado === 'medio',
                 'text-orange-700' => $cicloFormativo->grado === 'superior',
             ])>{{ $cicloFormativo->grado }}</div>
+            <p><strong>Familia profesional:</strong> {{ $cicloFormativo->familia->nombre }}</p>
 
             <div class="flex gap-3 pt-2">
                 <x-dopetrope.boton :href="route('ciclos-formativos.show', $cicloFormativo->id)">
