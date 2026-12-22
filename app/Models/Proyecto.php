@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Proyecto extends Model
 {
@@ -13,5 +15,15 @@ class Proyecto extends Model
         return [
             'metadatos' => 'array',
         ];
+    }
+
+    public function docente(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'docente_id');
+    }
+
+    public function participantes(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)->withTimestamps();
     }
 }

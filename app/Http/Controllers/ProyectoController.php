@@ -18,16 +18,15 @@ class ProyectoController extends Controller
             $consulta->where('docente_id', $request->integer('docente'));
         }
 
-        return view('proyectos.index', ['proyectos' => $consulta->get()]);
+        return view('proyectos.index', ['proyectos' => $consulta->with(['docente', 'participantes'])->get()]);
     }
 
     public function show(int $id): View
     {
-        $proyecto = Proyecto::findOrFail($id);
+        $proyecto = Proyecto::with(['docente', 'participantes'])->findOrFail($id);
 
         return view('proyectos.show', [
             'proyecto' => $proyecto,
-            'id' => $id,
         ]);
     }
 
@@ -56,7 +55,7 @@ class ProyectoController extends Controller
 
     public function update(ProyectoRequest $request, int $id)
     {
-        abort_unless(isset($this->arrayProyectos[$id]), 404);
+        $proyecto = Proyecto::findOrFail($id);
         $datos = $request->validated();
         // ...
         return redirect()->route('proyectos.show', ['id' => $id])

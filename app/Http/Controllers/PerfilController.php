@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Models\User;
 
 class PerfilController extends Controller
 {
@@ -12,6 +13,10 @@ class PerfilController extends Controller
      */
     public function __invoke(?int $id = null) :View
     {
-        return view('perfil', ['id' => $id]);
+        $usuario = $id === null
+            ? auth()->user()
+            : User::with(['curriculo', 'proyectos'])->findOrFail($id);
+
+        return view('perfil', ['id' => $id, 'usuario' => $usuario]);
     }
 }

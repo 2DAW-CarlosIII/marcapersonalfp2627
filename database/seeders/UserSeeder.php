@@ -23,6 +23,14 @@ class UserSeeder extends Seeder
             'name' => 'Ana López', 'nombre' => 'Ana', 'apellidos' => 'López',
             'email' => 'ana.lopez@marcapersonalfp.test', 'password' => 'ana-secreta',
         ]);
+        User::factory()->create([
+            'name' => 'Marcos Pérez', 'nombre' => 'Marcos', 'apellidos' => 'Pérez',
+            'email' => 'marcos.perez@marcapersonalfp.test', 'password' => 'marcos-secreta',
+        ]);
+        User::factory()->create([
+            'name' => 'Laura García', 'nombre' => 'Laura', 'apellidos' => 'García',
+            'email' => 'laura.garcia@marcapersonalfp.test', 'password' => 'laura-secreta',
+        ]);
         User::factory(5)->create();                // más alumnos
     }
 }
