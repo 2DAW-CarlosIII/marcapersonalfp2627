@@ -37,7 +37,7 @@ env:
   # Actions → Variables) con el hash de un commit; si no existe, se usa master.
   REA_TESTS: https://raw.githubusercontent.com/2DAW-CarlosIII/marcapersonalFP_REA/${{ vars.REA_REF || 'master' }}/documentos/0613_Servidor/materiales/ejercicios-laravel/tests/Feature
   # Los tests de los issues, en orden. Cada test nuevo de un issue se añade aquí.
-  TESTS_APLICABLES: RA5_1_InstalacionTest RA5_2_EstructuraTest RA5_3_RutasTest RA5_4_VistasTest RA5_5_ControladoresTest RA5_6_FormulariosTest RA5_7_BreezeTest RA6_1_MigracionesTest.php RA6_2_EloquentTest.php RA6_3_RelacionesTest.php RA6_4_TransaccionesTest.php
+  TESTS_APLICABLES: RA5_1_InstalacionTest RA5_2_EstructuraTest RA5_3_RutasTest RA5_4_VistasTest RA5_5_ControladoresTest RA5_6_FormulariosTest RA5_7_BreezeTest RA6_1_MigracionesTest RA6_2_EloquentTest RA6_3_RelacionesTest RA6_4_TransaccionesTest
 
 jobs:
   tests:
